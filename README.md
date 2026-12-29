@@ -104,6 +104,25 @@ The “Logs” tab shows output, error output and messages from `launchd`. If yo
 Stoker notifies you about changes to service files and shows favorites in the menu bar.
 Both work only while the app is running.
 
+### App updates
+
+Stoker checks [GitHub releases](https://github.com/rfoerthe/stoker/releases) at launch and
+once an hour. When a new version is available, click **Update** in the window banner or
+**Download and Install** in **Settings › Updates**. Dismissing the banner hides that
+version until the next launch. You can still install it from Settings.
+
+In **Settings › Updates** you can also turn off automatic checks, check manually, include
+beta releases and choose when to see release notes. Beta releases are off by default unless
+you are running a beta. The notes include skipped versions. If you saw them before the
+update, they won't appear again after the restart.
+
+Stoker checks the download size and SHA-256 checksum, verifies the Developer ID team of
+the disk image and app, checks the bundle identifier and version, and asks Gatekeeper to
+assess both files. Stoker prompts you about unsaved edits before replacing the app and
+restarting. If macOS refuses to launch the new app, Stoker swaps the old copy back.
+In-app installation requires a Developer ID–signed copy in a writable folder. Other
+builds and locations offer a link to the release on GitHub.
+
 ### Assistant
 
 You can use:
@@ -286,8 +305,9 @@ until GitHub confirms the checksums of the uploaded files. Versions with a hyphe
 
 ## Data
 
-> **In short:** Stoker needs no account and no cloud. Only the assistant uses the
-> network, and only to reach the provider you selected and approved.
+> Stoker needs no account. Update checks and downloads contact GitHub without sending
+> service data. You can turn off automatic checks in Settings. The optional assistant
+> contacts the provider you select and asks for approval before sending a question.
 
 ```text
 ~/Library/Application Support/Stoker/
@@ -319,6 +339,8 @@ so review it before sharing:
 
 ```bash
 target/debug/Stoker.app/Contents/MacOS/Stoker --screenshot shots/main.png
+# Preview a banner in a debug build without checking GitHub or installing anything
+STOKER_SIMULATE_UPDATE=1.2.0 target/debug/Stoker.app/Contents/MacOS/Stoker --screenshot shots/update.png
 ```
 
 `swift Artwork/CreateIcon.swift` regenerates the app icon `Stoker.icns`. The screenshot

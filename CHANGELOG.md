@@ -7,6 +7,8 @@ All notable changes to this project are documented in this file. The format is b
 ## [Unreleased]
 
 ### Added
+- Update checks at launch and hourly, with installation from the window banner or
+  Settings. The new Updates pane includes manual checks, beta releases and release notes.
 - A list of your login items (“Open at Login” in System Settings) under Tools, where you can
   add and remove apps, documents and folders.
 

@@ -2,13 +2,14 @@ import AppKit
 import SwiftUI
 
 enum PreferencesPage: String, CaseIterable {
-    case general, appearance, updates, sources
+    case general, appearance, updates, appUpdates, sources
 
     var title: String {
         switch self {
         case .general: L("Allgemein", "General")
         case .appearance: L("Anzeige", "Appearance")
         case .updates: L("Überwachung", "Monitoring")
+        case .appUpdates: L("Updates", "Updates")
         case .sources: L("Eigene Dienste", "Custom Services")
         }
     }
@@ -18,6 +19,7 @@ enum PreferencesPage: String, CaseIterable {
         case .general: "gearshape"
         case .appearance: "circle.lefthalf.filled"
         case .updates: "waveform.path.ecg"
+        case .appUpdates: "arrow.down.circle"
         case .sources: "folder.badge.gearshape"
         }
     }

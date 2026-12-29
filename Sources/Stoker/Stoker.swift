@@ -151,6 +151,7 @@ final class StokerApp: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMenu
         }
         ready = true
         desk.refresh()
+        AppUpdates.shared.start()
         if !toOpen.isEmpty {desk.open(toOpen);toOpen = []}
     }
     func applicationDidBecomeActive(_ notification: Notification) {
@@ -273,12 +274,12 @@ final class StokerApp: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMenu
     func applicationShouldHandleReopen(_ sender:NSApplication,hasVisibleWindows flag:Bool)->Bool {show();return true}
     func applicationShouldTerminateAfterLastWindowClosed(_ sender:NSApplication)->Bool { false }
     func applicationShouldTerminate(_ sender:NSApplication)->NSApplication.TerminateReply {
-        if workspaces.values.contains(where:{$0.busy}) {desk.alert(L("Bitte warte, bis die laufende Aktion abgeschlossen ist.", "Please wait for the current action to finish."));return .terminateCancel}
+        if AppUpdates.shared.preparing || workspaces.values.contains(where:{$0.busy}) {desk.alert(L("Bitte warte, bis die laufende Aktion abgeschlossen ist.", "Please wait for the current action to finish."));return .terminateCancel}
         for (window,model) in workspaces where model.dirty {
             window.makeKeyAndOrderFront(nil)
             guard model.discardOK() else { return .terminateCancel }
         }
-        return .terminateNow
+        return AppUpdates.shared.finishInstallation() ? .terminateNow : .terminateCancel
     }
     func application(_ application:NSApplication, open urls:[URL]) {
         guard !snapshotMode else {return}

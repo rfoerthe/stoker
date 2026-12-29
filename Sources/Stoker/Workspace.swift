@@ -364,7 +364,14 @@ private struct ServiceList:View {
 
 struct Workspace: View {
     @ObservedObject var desk:Desk
-    var body:some View {
+    var body: some View {
+        VStack(spacing: 0) {
+            UpdateBanner(updates: .shared)
+            workspace
+        }.ignoresSafeArea()
+    }
+
+    private var workspace: some View {
         GeometryReader { geo in
             HStack(spacing:0) {
                 if desk.sidebar {

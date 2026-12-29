@@ -291,6 +291,7 @@ private struct PreferencesForm: View {
         case .general: general
         case .appearance: appearance
         case .updates: monitoring
+        case .appUpdates: UpdateSettings(updates: .shared)
         case .sources: sources
         }
     }
@@ -300,6 +301,7 @@ private struct PreferencesForm: View {
         switch page {
         case .general: session == "Feste Auswahl" ? 598 : 558
         case .appearance: 705
+        case .appUpdates: 490
         case .updates: notice == nil ? 385 : 430
         case .sources: 300 + 38 * CGFloat(customPaths.values.reduce(0) { $0 + $1.count })
         }
@@ -741,6 +743,9 @@ struct HelpPanel: View {
             paragraph(L("Eigene Dateien", "Your files"),
                 L("Durch das Hinzufügen eines Ordners werden dessen Dienstdateien nur in die Übersicht aufgenommen. Lade ausschließlich Dienste, deren Programme und Argumente du kennst.",
                   "Adding a folder simply lists its service files in Stoker. Load only services whose programs and arguments you recognize and trust."))
+            paragraph(L("Updates für Stoker", "Stoker Updates"),
+                L("Unter „Einstellungen“ › „Updates“ kannst du die automatische Suche beim Start und jede Stunde ausschalten, Beta-Versionen einbeziehen und die Anzeige der Neuigkeiten festlegen. „Jetzt suchen“ funktioniert auch bei ausgeschalteter Automatik. Die Suche auf GitHub überträgt keine Dienstdaten. Starte die Installation im Banner oder in den Einstellungen. Stoker prüft Prüfsumme und Signatur und startet danach neu.",
+                  "In Settings › Updates, you can turn off checks at launch and every hour, include beta versions and choose when to show release notes. Check Now works even with automatic checks off. Checks on GitHub send no service data. Start installation from the banner or Settings. Stoker verifies the checksum and signature, then restarts."))
             paragraph(L("Assistent", "Assistant"),
                 L("Wähle einen lokalen oder externen Anbieter. Beim Senden können die gesamte Dienstdefinition, Dateipfad, Prüfhinweise und Gesprächsverlauf an diesen Anbieter gehen. Prüfe zuvor die Vorschau auf Zugangsdaten und private Inhalte. Die Modelleinstellungen bleiben nach dem Beenden erhalten. Der API-Schlüssel liegt im macOS-Schlüsselbund.\n\nMit „Claude Code“ oder „ChatGPT (Codex)“ nutzt du dein bestehendes Abo. Installiere dafür das jeweilige Programm und melde dich dort an. Fehlt es, zeigt der Assistent einen Hinweis mit Link zur Installationsanleitung. Stoker startet es im Hintergrund, liest deine Zugangsdaten nicht und gibt dem Modell keinen Zugriff auf Dateien oder Befehle. Die Modelle deines Abos lädt Stoker automatisch. „Standardmodell“ überlässt die Wahl dem Programm.",
                   "Choose a local or external provider. Requests can include the entire service definition, file path, validation messages, and conversation history. Review the preview for sensitive information before sending. Stoker remembers your model settings and stores the API key in the macOS keychain.\n\nChoose Claude Code or ChatGPT (Codex) to use your existing subscription. Install the program and sign in there first. If it’s missing, the assistant shows a hint with a link to the installation guide. Stoker runs it in the background, doesn’t read your credentials, and gives the model no access to files or commands. Stoker loads the models of your subscription automatically. “Default model” leaves the choice to the program."))

@@ -103,7 +103,7 @@ final class LanguageTests: XCTestCase {
         try await settle()
         XCTAssertEqual(AppLanguage.preference(in: defaults), .english)
         XCTAssertEqual(settings.title, "General")
-        XCTAssertEqual(settings.toolbar?.items.map(\.label), ["General", "Appearance", "Monitoring", "Custom Services"])
+        XCTAssertEqual(settings.toolbar?.items.map(\.label), ["General", "Appearance", "Monitoring", "Updates", "Custom Services"])
         XCTAssertTrue(labels(host).contains("Enabled"))
         XCTAssertFalse(labels(host).contains("Aktiviert"))
         defaults.set("de", forKey: AppLanguage.preferenceKey)
