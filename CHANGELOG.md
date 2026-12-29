@@ -6,11 +6,18 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-29
+
+If you use Stoker 1.0.0, install this version manually from the DMG. Starting with
+1.1.0, you can install future updates directly in Stoker.
+
 ### Added
-- Update checks at launch and hourly, with installation from the window banner or
-  Settings. The new Updates pane includes manual checks, beta releases and release notes.
-- A list of your login items (“Open at Login” in System Settings) under Tools, where you can
-  add and remove apps, documents and folders.
+- Manage login items under Tools. You can see which apps, documents and folders open
+  when you log in and add or remove entries without deleting the files.
+- Stoker checks GitHub for updates at launch and every hour. Install an available
+  update from the window banner or from Settings › Updates.
+- In Settings › Updates, you can turn off automatic checks, check manually, include
+  beta releases and choose when to see release notes.
 
 ## [1.0.0] - 2026-12-29
 
