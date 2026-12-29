@@ -8,7 +8,7 @@ let preferences = UserDefaults.standard
 let snapshotMode = CommandLine.arguments.contains("--screenshot")
 
 enum Tool: String, Identifiable {
-    case new, rename, schedule, cron, notes, changes, signal, help, importFiles
+    case new, rename, schedule, cron, loginItems, notes, changes, signal, help, importFiles
     var id: String { rawValue }
 }
 enum Tab: String, CaseIterable, Identifiable {

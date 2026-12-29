@@ -6,6 +6,10 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+### Added
+- A list of your login items (“Open at Login” in System Settings) under Tools, where you can
+  add and remove apps, documents and folders.
+
 ## [1.0.0] - 2026-12-29
 
 The first public version of Stoker.

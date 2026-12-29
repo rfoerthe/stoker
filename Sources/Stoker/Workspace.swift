@@ -161,6 +161,7 @@ private struct SideRail: View {
                     section(L("Werkzeuge", "Tools"))
                     SidebarRow(title:L("Vorlagen", "Templates"),icon:"square.stack",count:counts[.templates] ?? 0,selected:desk.domains.contains(.templates)){desk.activate(.templates)}
                     SidebarRow(title:"Crontab",icon:"calendar.badge.clock"){desk.tool = .cron}
+                    SidebarRow(title: L("Anmeldeobjekte", "Login Items"), icon: "person.crop.circle.badge.checkmark") { desk.tool = .loginItems }
                     SidebarRow(title:L("Änderungen", "Changes"),icon:"clock.arrow.circlepath",count:desk.changes.count){desk.tool = .changes}
                 }.padding(.horizontal,11).padding(.bottom,8)
             }.scrollIndicators(.hidden)

@@ -335,6 +335,7 @@ enum HelpTopic: String, CaseIterable {
     case edit = "Dienste bearbeiten"
     case run = "Laufzeit und Status"
     case cron = "Crontab"
+    case loginItems = "Anmeldeobjekte"
     case logs = "Fehler finden"
     case privacy = "Zugriff und Daten"
     case keys = "Kurzbefehle"
@@ -347,6 +348,7 @@ enum HelpTopic: String, CaseIterable {
         case .edit: L(rawValue, "Editing Services")
         case .run: L(rawValue, "Runtime and Status")
         case .cron: rawValue
+        case .loginItems: L(rawValue, "Login Items")
         case .logs: L(rawValue, "Troubleshooting")
         case .privacy: L(rawValue, "Access and Data")
         case .keys: L(rawValue, "Shortcuts")
@@ -361,6 +363,7 @@ enum HelpTopic: String, CaseIterable {
         case .edit: "slider.horizontal.3"
         case .run: "waveform.path.ecg"
         case .cron: "calendar.badge.clock"
+        case .loginItems: "person.crop.circle.badge.checkmark"
         case .logs: "text.alignleft"
         case .privacy: "lock.shield"
         case .keys: "keyboard"
@@ -708,6 +711,19 @@ struct HelpPanel: View {
             paragraph(L("Dateien exportieren", "Export files"),
                 L("Wähle „Exportieren“ und markiere die Dienste. In der Dateivorschau kannst du bei mehreren Benutzern zwischen den Dateien wechseln. „Exportieren …“ sichert eine Datei pro Benutzer. Kalendertermine und „Beim Laden starten“ werden übernommen, andere Startbedingungen entfallen.",
                   "Choose Export and select the services. If several users are involved, switch between files in the preview. Click Export… to save a file for each user. The export includes calendar events and Run at Load. Other start conditions are omitted."))
+        case .loginItems:
+            paragraph(L("Was sind Anmeldeobjekte?", "What are login items?"),
+                L("Apps, Dokumente und Ordner, die macOS nach deiner Anmeldung öffnet. Die Liste gilt nur für dein Benutzerkonto. Sie entspricht „Bei der Anmeldung öffnen“ in den Systemeinstellungen. Öffne sie unter „Werkzeuge“ → „Anmeldeobjekte“.",
+                  "Apps, documents, and folders that macOS opens after you log in. The list applies only to your user account and matches Open at Login in System Settings. Choose Login Items under Tools to see it."))
+            paragraph(L("Hinzufügen und entfernen", "Add and remove"),
+                L("Klicke auf das Plus und wähle eine App, ein Dokument oder einen Ordner. Mit dem Minus entfernst du den ausgewählten Eintrag. Die Datei selbst bleibt erhalten, und eine laufende App läuft weiter.",
+                  "Click the plus button and choose an app, document, or folder. The minus button removes the selected entry. The file itself is kept, and a running app keeps running."))
+            paragraph(L("Zugriff erlauben", "Allow access"),
+                L("Stoker liest und ändert die Liste über „System Events“, ein Hilfsprogramm von macOS. Beim ersten Öffnen fragt macOS, ob du das erlaubst. Ändern kannst du das in den Systemeinstellungen unter „Datenschutz & Sicherheit“ → „Automation“.",
+                  "Stoker reads and changes the list through System Events, a macOS helper. macOS asks for your permission the first time you open the list. You can change this in System Settings → Privacy & Security → Automation."))
+            paragraph(L("Hintergrundaktivitäten von Apps", "Background activity of apps"),
+                L("Manche Apps starten bei der Anmeldung über einen eigenen Dienst und fehlen deshalb in dieser Liste. Ob sie im Hintergrund laufen dürfen, legst du in den Systemeinstellungen fest.",
+                  "Some apps start at login through their own service and don’t appear in this list. Use System Settings to choose whether they may run in the background."))
         case .logs:
             paragraph(L("Hinweise lesen", "Review messages"),
                 L("Prüfe zunächst Programm, Arbeitsordner, Argumente und Startbedingungen im Editor. Hinweise beziehen sich auf die Datei, der Status beschreibt die letzte Ausführung.",
