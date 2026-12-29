@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>Stoker</string>
+<key>CFBundleIdentifier</key><string>de.foerther.stoker</string>
+<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+<key>CFBundleIconFile</key><string>Stoker.icns</string>
+<key>CFBundleName</key><string>Stoker</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>1.0.0</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>CFBundleDevelopmentRegion</key><string>de</string>
+<key>CFBundleLocalizations</key><array><string>de</string><string>en</string></array>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSAppleEventsUsageDescription</key><string>Der Finder legt auf deinen Wunsch globale Dienstdateien in den Papierkorb.</string>
+<key>NSHumanReadableCopyright</key><string>© 2026 Roland Foerther · MIT-License</string>
+<key>NSPrincipalClass</key><string>NSApplication</string>
+<key>CFBundleDocumentTypes</key><array><dict>
+<key>CFBundleTypeName</key><string>Dienstdefinition</string>
+<key>CFBundleTypeRole</key><string>Editor</string>
+<key>LSItemContentTypes</key><array><string>com.apple.property-list</string><string>com.apple.xml-property-list</string></array>
+<key>LSHandlerRank</key><string>Alternate</string></dict></array>
+</dict></plist>

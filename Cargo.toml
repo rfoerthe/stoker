@@ -1,0 +1,10 @@
+# Craft Anything discovers desktop builds through Cargo. The app itself is SwiftUI.
+[package]
+name = "stoker"
+version = "1.0.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "stoker"
+path = "runner.rs"
