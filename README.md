@@ -39,6 +39,7 @@ before they take effect.
 - ✏️ **An editor instead of handwritten XML** – a form with a live preview of the XML file and warnings about mistakes.
 - 🚦 **Clear status** – running, ready, stopped or failed, with PID and exit code.
 - 🗓️ **Schedules** – pick dates, use cron expressions, import and export crontabs.
+- 🚪 **Login items** – see, add and remove what macOS opens after you log in.
 - 🔒 **Careful by design** – services that belong to macOS or an app bundle are read-only. Administrator rights are requested only when needed.
 - ✨ **Optional assistant** – ask a local or external AI model about a service, only after you approve the request.
 - 🌍 **English and German** – switch while the app is running.
@@ -90,6 +91,12 @@ hit. After loading, unloading or stopping, the app waits until the new state is 
 
 Stoker creates services from the lines of a crontab and exports service schedules as
 crontab files. The installed crontab stays unchanged.
+
+### Login items
+
+Under “Tools”, Stoker shows the apps, documents and folders that macOS opens after you log in,
+the same list as “Open at Login” in System Settings. You can add and remove entries. The files
+themselves stay untouched. The first time, macOS asks whether Stoker may control System Events.
 
 ### Logs and monitoring
 

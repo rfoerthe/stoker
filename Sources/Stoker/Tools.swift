@@ -22,6 +22,13 @@ struct ToolSheet: View {
             } else {
                 dialog
             }
+        case .loginItems:
+            let dialog = LoginItemsPanel()
+            if #available(macOS 15, *) {
+                dialog.presentationSizing(.fitted)
+            } else {
+                dialog
+            }
         case .new, .rename: DefinitionDialog(desk: desk, rename: tool == .rename)
         case .notes: NoteDialog(desk: desk)
         case .signal:
@@ -37,7 +44,7 @@ struct ToolSheet: View {
     }
 }
 
-private struct ToolFrame<Content: View, Actions: View>: View {
+struct ToolFrame<Content: View, Actions: View>: View {
     let title: String
     let icon: String
     let subtitle: String

@@ -13,7 +13,7 @@
 <key>CFBundleLocalizations</key><array><string>de</string><string>en</string></array>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>NSHighResolutionCapable</key><true/>
-<key>NSAppleEventsUsageDescription</key><string>Der Finder legt auf deinen Wunsch globale Dienstdateien in den Papierkorb.</string>
+<key>NSAppleEventsUsageDescription</key><string>Der Finder legt auf deinen Wunsch globale Dienstdateien in den Papierkorb. Über „System Events“ zeigt und ändert Stoker deine Anmeldeobjekte.</string>
 <key>NSHumanReadableCopyright</key><string>© 2026 Roland Foerther · MIT-License</string>
 <key>NSPrincipalClass</key><string>NSApplication</string>
 <key>CFBundleDocumentTypes</key><array><dict>

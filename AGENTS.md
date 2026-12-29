@@ -32,7 +32,7 @@ target/debug/Stoker.app/Contents/MacOS/Stoker --screenshot shots/main.png
 - `--screenshot` renders the main window as a PNG and exits. Use it to check UI changes visually. Run `./build.sh` first. The images show real services on the Mac and don't belong in the repository.
 - `build.sh` overwrites the app in `target/debug` or `target/release`. Quit an app running from there first.
 - If `build.sh` reports `Invalid manifest` with `was compiled with module cache path` or `missing required module 'SwiftShims'`, the project folder was copied or moved. Run `./build.sh --clean` and build again.
-- `--dist` builds the release DMG: Developer ID, hardened runtime, notarization by Apple. It leaves the apps in `target/debug` and `target/release` alone. The hardened runtime needs `Stoker.entitlements`, otherwise the app can no longer control Finder.
+- `--dist` builds the release DMG: Developer ID, hardened runtime, notarization by Apple. It leaves the apps in `target/debug` and `target/release` alone. The hardened runtime needs `Stoker.entitlements`, otherwise the app can no longer control Finder and System Events.
 - Only run `./build.sh --dist` without `--no-notarize` or `--no-sign`, and `github-release.sh` without `--dry-run`, on explicit request. They send the app to Apple and publish it on GitHub.
 - `--install` quits the user's running app and replaces the one in `/Applications`. Only use it on explicit request.
 - There is no linter or formatter.
@@ -55,6 +55,7 @@ The product and the Swift module are both called `Stoker` (`Sources/Stoker`, `@t
 | `Workspace.swift`, `Detail.swift`, `Editors.swift` | Main view, detail area, form and property editor |
 | `Tools.swift` | Sheets for creating, importing, notes and changes, plus filters |
 | `Settings.swift`, `PreferencesWindow.swift` | Settings and built-in help (`HelpTopic`, `HelpPanel`) |
+| `LoginItems.swift` | “Open at Login” list, read and changed through System Events |
 | `Cron*.swift`, `Schedule*.swift`, `Logs.swift`, `Assistant*.swift` | The respective feature |
 | `Language.swift` | Language selection and `L(_:_:)` |
 
@@ -74,6 +75,7 @@ Limits that are easy to break:
 While developing:
 
 - Without an explicit request, don't run commands that change real services: no `launchctl bootstrap`, `bootout`, `kickstart`, `enable`, `disable`, `stop` or `kill`, no `brew services start/stop/restart`, no `sudo`. Read-only commands such as `launchctl print` are fine.
+- Don't add or remove real login items either. Reading them is fine.
 - Don't write to `/Library/Launch*`, `~/Library/LaunchAgents` or `~/Library/Application Support/Stoker`.
 
 The code must keep these guarantees:
@@ -83,6 +85,7 @@ The code must keep these guarantees:
 - Only `authorize(_:)` obtains administrator rights. `launchctl` uses them for daemons only. Global agents are written with these rights but loaded in the user's context.
 - Before a stop or signal, the script checks the PID again **after** authorization, so that no successor process is hit.
 - Before overwriting, the file contents are compared with the last version read. Writes are atomic, and new files never overwrite existing ones.
+- Login items are addressed by their full path, passed as a script argument. By name only if the path is missing and the name is unique. A change only counts once the list confirms it.
 - “Saved but not applied” remains a separate state (`SaveOutcome.savedButNotApplied`).
 - Homebrew package files stay untouched. Changes go into the personal definition, and the label is fixed.
 - Every function with side effects, including dialogs and network requests, does nothing in `snapshotMode`.

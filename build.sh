@@ -148,7 +148,7 @@ plutil -lint "$APP/Contents/Info.plist" >/dev/null
 
 # 3) Sign ---------------------------------------------------------------------
 # The hardened runtime blocks Apple events without the entitlement. The app needs
-# them to let Finder move global service files to the Trash.
+# them to let Finder move global service files to the Trash and for the login items.
 if [ "$DO_SIGN" = 1 ]; then
     step "Signing the app with: $SIGN_IDENTITY"
     codesign --force --options runtime --timestamp --entitlements "$APP_NAME.entitlements" --sign "$SIGN_IDENTITY" "$APP"

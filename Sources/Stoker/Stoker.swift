@@ -331,6 +331,7 @@ final class StokerApp: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMenu
         templates = file.sub(L("Aus Vorlage", "From Template"))
         file.action(L("Dateien oder Ordner hinzufügen …", "Add Files or Folders…"),"o"){[weak self] in self?.show();d.open()}
         file.action(L("Crontab importieren oder exportieren …", "Import or Export Crontab…")){d.tool = .cron}
+        file.action(L("Anmeldeobjekte …", "Login Items…")) { [weak self] in self?.show(); d.tool = .loginItems }
         file.line()
         file.action(L("Sichern", "Save"),"s"){d.save()}
         file.action(L("Kopie sichern …", "Save a Copy…"),"s",[.shift,.command]){d.export()}
